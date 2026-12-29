@@ -769,6 +769,88 @@ table.ptab td{padding:2px 6px;border-bottom:1px solid #eee;line-height:1.35}
 <meta name="robots" content="noindex,nofollow">
 <style>.code-in{text-align:center;font-family:var(--disp);font-size:26px;letter-spacing:3px;text-transform:uppercase}.code-in::placeholder{color:#d5cdea}
 .code-list{max-height:50vh;overflow:auto}.code-list div{display:flex;justify-content:space-between;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-weight:700}.code-list b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;letter-spacing:1px;user-select:all}
+/* ───── v2: 별 · 타이머 영상 · 내 영상 · PC 화면 ───── */
+.ns{color:#f5a800;letter-spacing:-1px;margin-left:4px;font-family:var(--body);font-size:13px;font-weight:900}.ns i{color:#c9c3d8;font-style:normal}
+.nlab.act{left:clamp(94px,var(--x),calc(100% - 94px))!important}
+.star-bar{max-width:520px;margin:10px auto 0;display:flex;align-items:center;gap:8px;background:#fffbe9;border:2px solid #f6e2a2;border-radius:16px;padding:8px 14px;font-weight:800;font-size:13px;color:#8a6414}
+.star-bar b{font-family:var(--disp);font-weight:400;font-size:16px;color:#e08600}.star-bar .td{margin-left:auto}
+.star-box{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:#fffbe9;border:2px solid #f6e2a2;border-radius:16px;padding:9px 13px;margin:-4px 0 12px;font-weight:800;font-size:13.5px;color:#7a5a14}
+.star-box .ns{font-size:21px;margin:0}
+.star-up{font-size:44px;color:#f5a800;letter-spacing:2px;margin:4px 0}.star-up i{color:#ddd;font-style:normal}
+.rv-row{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px dashed var(--line);font-weight:800;font-size:13.5px;cursor:pointer}.rv-row:last-child{border:0}.rv-row span:first-child{flex:1}.rv-row small{color:var(--sub);width:58px;text-align:right}
+.pg-tabs{flex-wrap:wrap}
+
+#timer .tm-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:1040px;min-height:0}
+#timer .tm-v{border-radius:20px;overflow:hidden;background:#0002;border:4px solid #ffffff55;flex:none;max-width:100%}
+#timer .tm-v video,#timer .tm-v img{display:block;max-width:100%;max-height:42vh;max-height:42dvh}
+#timer .tm-c{display:flex;flex-direction:column;align-items:center}
+#timer .tm-wrap .sub{margin-bottom:8px}
+#timer .tm-wrap .ring{width:min(210px,27vh);height:min(210px,27vh)}
+#timer .tm-wrap .ring svg{width:100%;height:100%}
+#timer .tm-wrap .ring .big{font-size:min(66px,8.5vh)}
+@media (min-width:760px) and (orientation:landscape){
+ #timer .tm-wrap{flex-direction:row;justify-content:center;gap:36px}
+ #timer .tm-v{flex:0 1 auto}#timer .tm-v video,#timer .tm-v img{max-height:66vh;max-width:min(58vw,640px)}
+ #timer .tm-c{min-width:270px}#timer .tm-wrap .ring{width:min(250px,42vh);height:min(250px,42vh)}#timer .tm-wrap .ring .big{font-size:min(78px,13vh)}
+}
+
+.clip{text-align:center}.clip .box-h{margin-left:0}
+.clip video,.clipv{display:block;max-width:100%;max-height:52vh;margin:8px auto;border-radius:16px;background:#1d143d}
+.clip-empty{border:3px dashed #cfc4ea;border-radius:20px;padding:22px 14px;background:var(--lav2);font-weight:700;font-size:14px;line-height:1.7;color:var(--sub)}
+.clip-empty .e{font-size:46px;line-height:1.2}
+.clip-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.clip-btns .btn{flex:none;font-size:15px;padding:12px 16px}
+.clip .safe{margin-top:12px;font-size:12.5px;line-height:1.7;color:#30587e;background:#eef7ff;border-radius:14px;padding:9px 12px;font-weight:700;text-align:left}
+.clip-row{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line);font-weight:800;font-size:14px;text-align:left}.clip-row span{flex:1}.clip-row small{display:block;color:var(--sub);font-size:11.5px}
+
+.ui-pick{position:absolute;right:14px;bottom:14px;display:flex;background:#ffffffe6;border:2px solid #fff;border-radius:16px;padding:4px;box-shadow:0 4px 14px #3a5c8a33;z-index:4}
+.ui-pick button{background:none;font-size:13px;padding:8px 12px;border-radius:12px;color:#5b6b85}
+.ui-pick button.on{background:var(--purple);color:#fff}
+.ui-pick.in{position:static;display:inline-flex;background:var(--lav2);border-color:var(--line);box-shadow:none}
+#login .cover-wrap{padding-bottom:86px}
+
+/* ── PC용 ── */
+body.pc #app:not(.hide){display:grid;grid-template:"top top" auto "nav main" minmax(0,1fr) / 196px minmax(0,1fr)}
+body.pc .top{grid-area:top;padding:12px 26px;display:flex;align-items:center;gap:28px}
+body.pc .top-row{flex:1 1 0;max-width:none;margin:0;gap:14px;min-width:0}body.pc .goods{flex:1 1 0;max-width:none;margin:0;font-size:14px;min-width:0}
+body.pc .who .nm{font-size:20px}body.pc .stampct{display:flex;align-items:baseline;gap:4px;padding:8px 14px}body.pc .stampct b{font-size:24px}body.pc .stampct small{font-size:12px}
+body.pc .goods .track{height:20px}body.pc .goods .mark{font-size:19px}body.pc .goods .mark .spm{width:25px;height:27px}
+body.pc .icon-btn{width:44px;height:44px}
+body.pc .nav{grid-area:nav;flex-direction:column;justify-content:flex-start;gap:8px;border-top:0;border-right:2px solid var(--line);padding:20px 12px}
+body.pc .nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:17px;padding:14px 16px;border-radius:16px}
+body.pc .nav button:hover{background:var(--lav2)}body.pc .nav button.on{background:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purple-d)}body.pc .nav button.on span{transform:none}
+body.pc .main{grid-area:main;min-height:0}
+body.pc .page{max-width:1160px;padding:24px 28px 48px}
+body.pc button{transition:filter .15s,transform .1s}body.pc button:hover{filter:brightness(1.05)}
+body.pc .pcmap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;max-width:1320px;margin:0 auto;padding:20px 24px 40px}
+body.pc .pcmap .map{max-width:none;width:100%;border-radius:28px;background:#fff}
+body.pc .pcmap aside{position:sticky;top:20px;display:flex;flex-direction:column;gap:14px}
+body.pc .pcmap .mission{margin:0;flex-wrap:wrap}body.pc .pcmap .mission .btn{flex:1 1 100%;font-size:18px;padding:12px}body.pc .pcmap .star-bar{margin:0;flex-wrap:wrap;padding:12px 16px;font-size:14px}body.pc .pcmap .star-bar .td{margin-left:0;flex-basis:100%}
+body.pc .nlab{font-size:14px}body.pc .nlab .ns{display:block;text-align:center;margin:1px 0 0;font-size:15px;line-height:1.1}body.pc .nlab,body.pc .nlab.act{left:clamp(66px,var(--x),calc(100% - 66px))!important;white-space:normal;width:max-content;max-width:126px;text-align:center;word-break:keep-all;line-height:1.15}
+body.pc .ws{max-width:1120px;padding:22px 20px 120px}body.pc .ws-paper{padding:24px 28px}body.pc .ws-foot .in{max-width:1080px}
+body.pc .ws-head .ttl{font-size:26px}body.pc .follow{grid-template-columns:1.35fr 1fr;gap:26px}body.pc .steps li{font-size:17px;margin-bottom:12px}body.pc .count,body.pc .caution{font-size:15px;padding:10px 14px}
+body.pc .chk{font-size:16px}body.pc .good-c .box{max-width:none}body.pc .good-c .list{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 24px}
+body.pc .pg-tabs button{font-size:16px;padding:8px 20px 8px 8px}body.pc .tipbox{font-size:15px}
+body.pc .stamp-grid{grid-template-columns:repeat(15,1fr);gap:12px;padding:20px}body.pc .sa .stamp-grid{grid-template-columns:repeat(9,1fr);gap:4px;padding:8px}
+body.pc .badges{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+body.pc .modal .box{max-width:460px}
+body.pc #cele .card2{max-width:440px}
+body.pc .toast{font-size:16px;bottom:40px}
+body.pc #login{overflow:auto}
+body.pc #login .cover-wrap{max-width:1120px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:60px;align-content:center;padding:4vh 40px 90px;position:static}
+body.pc #login .brand{grid-column:1}body.pc #login .cover-title{grid-column:1}body.pc #login .cover-hero{grid-column:1;height:min(340px,42vh)}body.pc .cover-hero .fox{height:100%}body.pc .cover-hero .mtn{width:min(360px,70%)}
+body.pc .cover-title .t2{font-size:96px}body.pc .cover-title .t1{font-size:36px}body.pc .ribbon{font-size:18px}
+body.pc #login .login-card{grid-column:2;grid-row:1 / span 3;align-self:center;padding:34px 30px;margin:0}body.pc #login .teacher-link{grid-column:2;grid-row:4;align-self:start;font-size:15px;margin-top:4px}
+body.pc .login-card h3{font-size:26px}body.pc .login-card p.s{font-size:15px}
+body.pc #login .ui-pick{position:fixed;right:26px;bottom:24px}body.pc .ui-pick button{font-size:15px;padding:10px 16px}
+.band .lab{z-index:4}.band .grp{white-space:nowrap;z-index:4}
+#login .cover-wrap{flex:none}
+label.btn{font-family:var(--disp);cursor:pointer}
+.who .lv span{white-space:nowrap}#hLvName{overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:480px){.pg-tabs{gap:4px;flex-wrap:nowrap}.pg-tabs .ln{display:none}.pg-tabs button{font-size:13px;padding:5px 11px 5px 5px;gap:5px;white-space:nowrap}#sheet .ws-top .pill-title{font-size:16px;white-space:nowrap}#sheet .ws:not(.ed-ws) .tagbook{display:none}}
+body.pc .ed-dots{grid-template-columns:repeat(16,1fr)}
+body.pc .pcmap .map{background:linear-gradient(#cfeaff,#fff 420px)}body.pc .summit>div{transform:translate(-110px,14px)}
+.summit>div{transform:translate(-86px,10px)}
 #netBar{position:fixed;left:0;right:0;top:0;z-index:9999;background:#c8372d;color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:800}</style>
 </head>
 <body>
@@ -793,7 +875,8 @@ table.ptab td{padding:2px 6px;border-bottom:1px solid #eee;line-height:1.35}
       <div class="signs"><div class="sign">🧘 스트레칭</div><div class="sign">📖 일상교육</div><div class="sign">🏋️ 튼튼운동</div></div>
     </div>
     <div class="login-card" id="loginCard"></div>
-    <button class="teacher-link" onclick="openTeacherLogin()">👩‍🏫 선생님 모드</button>
+    <button class="teacher-link" onclick="openTeacherLogin()">👩‍🔬 연구원 모드</button>
+    <div class="ui-pick"><button data-ui="mo" onclick="setUI('mo')">📱 모바일용</button><button data-ui="pc" onclick="setUI('pc')">🖥️ PC용</button></div>
   </div>
 </section>
 
@@ -1593,16 +1676,20 @@ const starSVG = (fill='#ffd43b',stroke='#f2a900') => `<svg viewBox="0 0 52 52"><
 const SFX = {
   ctx:null,
   c(){ if(!this.ctx){ try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(this.ctx&&this.ctx.state==='suspended') this.ctx.resume(); return this.ctx; },
-  tone(f,d,type='sine',v=.18,when=0,slide){ const c=this.c(); if(!c||!DATA.sound) return; const o=c.createOscillator(),g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,c.currentTime+when); if(slide) o.frequency.exponentialRampToValueAtTime(slide,c.currentTime+when+d); g.gain.setValueAtTime(v,c.currentTime+when); g.gain.exponentialRampToValueAtTime(.001,c.currentTime+when+d); o.connect(g); g.connect(c.destination); o.start(c.currentTime+when); o.stop(c.currentTime+when+d+.02); },
+  /* 실로폰·종소리 느낌의 부드러운 효과음 */
+  tone(f,d,type='sine',v=.18,when=0,slide){ const c=this.c(); if(!c||!DATA.sound) return; const t=c.currentTime+when, o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(slide) o.frequency.exponentialRampToValueAtTime(slide,t+d); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.03); },
+  xylo(f,when=0,v=.2,d=.42){ this.tone(f,d,'sine',v,when); this.tone(f*3.93,d*.28,'sine',v*.28,when); this.tone(f*9.2,.04,'sine',v*.08,when); },
+  bell(f,when=0,v=.12,d=1.1){ this.tone(f,d,'sine',v,when); this.tone(f*2,d*.7,'sine',v*.4,when); this.tone(f*3.01,d*.4,'sine',v*.2,when); },
+  air(d=.32,v=.12,f1=700,f2=3200){ const c=this.c(); if(!c||!DATA.sound) return; const n=c.createBufferSource(), b=c.createBuffer(1,c.sampleRate*d|0,c.sampleRate), x=b.getChannelData(0); for(let i=0;i<x.length;i++) x[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/x.length); n.buffer=b; const q=c.createBiquadFilter(), g=c.createGain(); q.type='bandpass'; q.Q.value=1.1; q.frequency.setValueAtTime(f1,c.currentTime); q.frequency.exponentialRampToValueAtTime(f2,c.currentTime+d); g.gain.value=v; n.connect(q); q.connect(g); g.connect(c.destination); n.start(); },
   play(t){ if(!DATA.sound) return;
-    if(t==='tap') this.tone(660,.07,'triangle',.12);
-    if(t==='tick') this.tone(1200,.04,'square',.04);
-    if(t==='ding'){ this.tone(880,.15,'triangle',.16); this.tone(1320,.25,'triangle',.14,.1); }
-    if(t==='wrong'){ this.tone(220,.2,'sawtooth',.08); this.tone(180,.25,'sawtooth',.08,.12); }
-    if(t==='thud'){ this.tone(160,.35,'sine',.5,0,40); this.tone(90,.25,'triangle',.3,0,30); }
-    if(t==='fanfare'){ [523,659,784,1047].forEach((f,i)=>this.tone(f,.22,'triangle',.16,i*.12)); this.tone(1047,.6,'triangle',.14,.5); this.tone(1319,.6,'sine',.1,.5); }
-    if(t==='whoosh') this.tone(300,.3,'sine',.08,0,1200);
-    if(t==='pop') this.tone(500,.08,'sine',.2,0,900);
+    if(t==='tap') this.xylo(784,0,.11,.16);
+    if(t==='tick') this.tone(1050,.05,'sine',.06,0,760);
+    if(t==='pop') this.tone(430,.1,'sine',.2,0,880);
+    if(t==='ding'){ this.xylo(1047,0,.16); this.xylo(1568,.09,.15,.55); }
+    if(t==='wrong'){ this.xylo(392,0,.17,.22); this.xylo(330,.14,.17,.34); }
+    if(t==='thud'){ this.tone(210,.22,'sine',.42,0,75); this.xylo(523,.02,.16,.3); this.bell(2093,.12,.05,.6); }
+    if(t==='whoosh') this.air();
+    if(t==='fanfare'){ [523,659,784,1047,1319].forEach((f,i)=>this.xylo(f,i*.09,.16)); [1047,1319,1568].forEach(f=>this.bell(f,.5,.07,1.4)); }
   }
 };
 function toggleSound(){ DATA.sound=!DATA.sound; saveData(); $('sndBtn').textContent=DATA.sound?'🔊':'🔇'; SFX.play('tap'); }
@@ -1677,8 +1764,8 @@ const MAP_NM=["승모근 스트레칭", "견갑거근 스트레칭", "목빗근 
 function mapName(st){ return st.kind==='act'?MAP_NM[st.act.n-1]:st.kind==='cp'?ZBY(st.z).name+' 마스터':'튼튼 정상'; }
 function renderMap(){
   const keep=$('map')?$('main').scrollTop:null; // 이미 지도를 보던 중이면 그 자리 유지
-  const s=stu(), N=STAGES.length, GAP=126, TOP=240, BOT=190, H=TOP+(N-1)*GAP+BOT;
-  const P=i=>({x:50+31*Math.sin(i*0.82), y:H-BOT-i*GAP});
+  const s=stu(), N=STAGES.length, GAP=126, TOP=240, BOT=UI==='pc'?175:190, H=UI==='pc'?pcLayout().H:TOP+(N-1)*GAP+BOT;
+  const pc=UI==='pc', pl=pc&&pcLayout(), P=pc?pl.P:i=>({x:50+31*Math.sin(i*0.82), y:H-BOT-i*GAP});
   const nx=nextStage(s);
   // trail path (catmull-rom → bezier)
   const pts=STAGES.map((_,i)=>P(i));
@@ -1689,11 +1776,11 @@ function renderMap(){
   let bands='';
   ZONES.forEach(z=>{
     const idx=STAGES.filter(st=>st.z===z.id).map(st=>st.idx); const lo=Math.min(...idx),hi=Math.max(...idx);
-    const top=P(hi).y-56, bot=P(lo).y+67; const fx=P(lo).x; const side=fx>50?'left:10px':'right:10px';
+    const top=P(hi).y-(pc?98:56), bot=P(lo).y+(pc?104:67); const fx=P(lo).x; const side=pc?'left:12px;top:10px':'bottom:4px;'+(fx>50?'left:10px':'right:10px');
     let grp=''; let lastG='';
-    STAGES.filter(st=>st.z===z.id&&st.act&&st.act.g).forEach(st=>{ if(st.act.g!==lastG){ lastG=st.act.g; const p=P(st.idx); grp+=`<div class="grp" style="color:${z.d};top:${p.y-top-12}px;${p.x>50?'left:14px':'right:14px'}">● ${st.act.g}</div>`; } });
+    STAGES.filter(st=>st.z===z.id&&st.act&&st.act.g).forEach(st=>{ if(st.act.g!==lastG){ lastG=st.act.g; const p=P(st.idx); grp+=`<div class="grp" style="color:${z.d};${pc?`top:${p.y-top-66}px;left:clamp(150px,${p.x}%,calc(100% - 74px));transform:translateX(-50%)`:`top:${p.y-top-12}px;${p.x>50?'left:14px':'right:14px'}`}">● ${st.act.g}</div>`; } });
     bands+=`<div class="band" style="top:${top}px;height:${bot-top}px;background:${z.l}">
-      <div class="lab" style="background:${z.c};bottom:12px;${side}"><span class="n" style="color:${z.d}">${z.id}</span>${z.name} ${z.em}</div>${grp}</div>`;
+      <div class="lab" style="background:${z.c};${side}"><span class="n" style="color:${z.d}">${z.id}</span>${z.name} ${z.em}</div>${grp}</div>`;
   });
   // nodes
   let nodes='', pin='';
@@ -1702,23 +1789,13 @@ function renderMap(){
     const cls=['node',st.kind==='cp'?'cp':'',st.kind==='final'?'final':'',d?'done':'',!un?'locked':'',nx&&nx.key===st.key?'next':''].join(' ');
     const em = st.kind==='cp'?'👑':st.kind==='final'?'🏆':z.em;
     nodes+=`<button class="${cls}" style="left:${p.x}%;top:${p.y}px;--zc:${st.kind==='cp'?'#f2b01e':z.c};--zd:${st.kind==='cp'?'#c88a08':z.d}" onclick="tapStage('${st.key}')">
-      <span class="num">${stageNo(st)}</span><span class="em">${em}</span><span class="ck">✅</span></button><div class="nlab ${un?'':'lk'}" style="left:${p.x}%;top:${p.y+(st.kind==='act'?41:54)}px;--zd:${z.d}">${mapName(st)}</div>`;
-    if(nx&&nx.key===st.key) pin=`<div class="me-pin" style="left:calc(${p.x}% + ${p.x>50?-68:68}px);top:${p.y}px"><img src="${FOX_HEAD}"></div>`;
+      <span class="num">${stageNo(st)}</span><span class="em">${em}</span><span class="ck">✅</span></button><div class="nlab ${un?'':'lk'} ${st.kind==='act'&&d?'act':''}" style="--x:${p.x}%;left:${p.x}%;top:${p.y+(st.kind==='act'?41:54)}px;--zd:${z.d}">${mapName(st)}${st.kind==='act'&&d?`<span class="ns">${starHTML(rvN(s,st.key))}</span>`:''}</div>`;
+    if(nx&&nx.key===st.key) pin=`<div class="me-pin" style="left:${pc?p.x+'%':`calc(${p.x}% + ${p.x>50?-68:68}px)`};top:${p.y-(pc?62:0)}px"><img src="${FOX_HEAD}"></div>`;
   });
   const done=stageCount(s);
-  const rec = recommend(s);
-  $('main').innerHTML=`
-    <div class="page" style="padding-bottom:0">
-      <div class="mission">
-        <img src="${FOX_HEAD}">
-        <div style="flex:1;min-width:0"><div class="t">${nx?'오늘의 미션 🎯':allSub(s)?'모든 미션 완료! 🏆':'다음 수업을 기다려요 ⏳'}</div>
-          <div class="d">${nx?`<b>${esc(stageTitle(nx))}</b>에 도전해 볼까요? ${rec?`<br>💡 나에게 꼭 필요한 <b>${esc(rec.act.t)}</b>도 다시 해 봐요!`:''}`:allSub(s)?'튼튼북을 완주했어요! 내 기록에서 PDF를 만들어 보세요.':'선생님이 다음 스트레칭을 열어 주면 도전할 수 있어요.<br>지금까지 한 스트레칭은 언제든 <b>복습</b>할 수 있어요!'}</div></div>
-        ${nx?`<button class="btn sm orange" onclick="tapStage('${nx.key}')">GO!</button>`:''}
-      </div>
-    </div>
-    <div class="map" id="map" style="height:${H}px">
+  const mapH=`<div class="map" id="map" style="height:${H}px">
       <div class="summit">
-        <svg viewBox="0 0 400 200" style="position:absolute;left:0;top:0;width:100%;height:200px" preserveAspectRatio="xMidYMax slice">
+        <svg viewBox="0 0 400 200" style="position:absolute;left:0;top:0;width:100%;height:200px" preserveAspectRatio="${pc?"xMidYMax meet":"xMidYMax slice"}">
           <path d="M-20 200 L130 60 L170 95 L210 30 L290 120 L330 90 L420 200Z" fill="#b9cfe2"/>
           <path d="M210 30 L188 64 L205 58 L216 72 L232 52Z" fill="#fff"/><path d="M130 60 L116 80 L131 76 L142 82Z" fill="#fff"/>
           <line x1="210" y1="30" x2="210" y2="0" stroke="#7a5a3a" stroke-width="3"/><path d="M210 2 L236 9 L210 16Z" fill="#f05a4a"/>
@@ -1732,14 +1809,16 @@ function renderMap(){
         ${doneSegs}
       </svg>
       ${nodes}${pin}
-      <div class="start-sign" style="top:${H-BOT+92}px">🚩 출발! (${done}/${TOTAL})</div>
+      <div class="start-sign" style="top:${H-BOT+(pc?118:92)}px">🚩 출발! (${done}/${TOTAL})</div>
     </div>`;
+  $('main').innerHTML=pc?`<div class="pcmap">${mapH}<aside>${starBar(s)}<div class="card"><div class="sec-title" style="margin:0 0 6px;font-size:16px">🗺️ 부위별 진행</div>${ZONES.map(z=>{ const L=STAGES.filter(x=>x.z===z.id), d=L.filter(x=>isDone(s,x.key)).length; return `<div class="zbar"><span class="nm">${z.em} ${z.name}</span><span class="tr"><i style="width:${d/L.length*100}%;background:${z.c}"></i></span><span class="v">${d}/${L.length}</span></div>`; }).join('')}</div></aside></div>`
+    :`<div class="page" style="padding-bottom:0">${starBar(s)}</div>${mapH}`;
   if(keep!==null){ const m=$('main'); m.scrollTop=keep;
     if(RET){ const y=$('map').offsetTop+P(STAGE(RET).idx).y-keep; if(y<60||y>m.clientHeight-60) m.scrollTop=keep+y-m.clientHeight/2; }
     return; }
   // scroll to current
   const target = nx ? P(nx.idx).y : allSub(s) ? TOP : P(0).y;
-  requestAnimationFrame(()=>{ $('main').scrollTop = target - $('main').clientHeight*0.55 + 110; });
+  requestAnimationFrame(()=>{ $('main').scrollTop = target - $('main').clientHeight*0.55 + $('map').offsetTop; });
 }
 function recommend(s){
   const c=STAGES.filter(st=>st.kind==='act'&&s.rec[st.key]&&s.rec[st.key].need===2);
@@ -1791,9 +1870,9 @@ function sheetAct(st,prev){
      <div class="ttl">${esc(a.t)}</div>
      <div class="part" style="border-color:${z.c}">부위 : <span style="color:${z.d}">${z.name}</span></div>
    </div>
-   <div class="pg-tabs"><button class="on" data-p="1" onclick="wsPage(1)"><b>1</b>따라 해요</button><span class="ln"></span><button data-p="2" onclick="wsPage(2)"><b>2</b>기록해요</button></div>
+   <div class="pg-tabs"><button class="on" data-p="1" onclick="wsPage(1)"><b>1</b>따라 해요</button><span class="ln"></span><button data-p="2" onclick="wsPage(2)"><b>2</b>기록해요</button><button data-p="3" onclick="wsPage(3)"><b>🎥</b>내 영상</button></div>
    <div class="ws-pg" id="wsP1">
-   ${doneBanner(prev,st)}
+   ${doneBanner(prev,st)}${starBox(prev)}
    <div class="good-c sec">
      <div class="box yel"><div class="box-h"><span class="ic">💡</span>이런 친구에게 특히 좋아요!</div>
        <div class="list">${z.good.map((g,i)=>`<div class="chk ${W.checks.includes(i)?'on':''}" onclick="togCheck(this,${i})"><i>✓</i>${esc(g)}</div>`).join('')}</div>
@@ -1826,17 +1905,18 @@ function sheetAct(st,prev){
      <textarea class="field" id="note" maxlength="200" placeholder="느낀 점, 몸의 변화 등 (예: 목이 가벼워졌어요!) · 5글자 이상 쓰면 +${XP.note} XP" oninput="W.note=this.value;updReq()">${esc(W.note)}</textarea></div>
    <div style="text-align:center;margin-top:12px"><button class="btn ghost sm" style="flex:none" onclick="wsPage(1)">◀ 스트레칭 방법 다시 보기</button></div>
    </div>
+   <div class="ws-pg hide" id="wsP3">${clipPane(st.key)}</div>
    </div></div>
    ${footer('기록 완료!',true)}`;
 }
 function wsPage(n){
   if(!W) return; W.page=n;
   const v=$('wsVid'); if(v){ if(n===1) v.play().catch(()=>{}); else v.pause(); }
-  $('wsP1').classList.toggle('hide',n!==1); $('wsP2').classList.toggle('hide',n!==2);
+  [1,2,3].forEach(i=>$('wsP'+i).classList.toggle('hide',n!==i)); const cv=$('clipV')&&$('clipV').querySelector('video'); if(cv&&n!==3) cv.pause();
   document.querySelectorAll('.pg-tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===n));
-  document.querySelectorAll('.pg-tabs button')[0].classList.toggle('done',n===2);
-  $('nextBtn').classList.toggle('hide',n!==1); $('stampBtn').classList.toggle('hide',n!==2);
-  const pg=$(n===1?'wsP1':'wsP2'); pg.classList.remove('pg-in'); void pg.offsetWidth; pg.classList.add('pg-in');
+  document.querySelectorAll('.pg-tabs button')[0].classList.toggle('done',n!==1);
+  $('nextBtn').classList.toggle('hide',n===2); $('stampBtn').classList.toggle('hide',n!==2);
+  const pg=$('wsP'+n); pg.classList.remove('pg-in'); void pg.offsetWidth; pg.classList.add('pg-in');
   $('sheet').scrollTop=0; SFX.play(n===2?'whoosh':'tap'); updReq();
 }
 function footer(label,paged){ return `<div class="ws-foot"><div class="in"><div class="req" id="req"></div>${paged?`<button class="btn orange stamp-btn" id="nextBtn" onclick="wsPage(2)">기록하러 가기 ▶</button>`:''}<button class="btn stamp-btn ${paged?'hide':''}" id="stampBtn" onclick="submitSheet()">📒 ${label}</button></div></div>`; }
@@ -1844,7 +1924,7 @@ function togCheck(el,i){ const j=W.checks.indexOf(i); if(j>=0) W.checks.splice(j
 function togFeel(el,f){ const j=W.feels.indexOf(f); if(j>=0) W.feels.splice(j,1); else W.feels.push(f); el.classList.toggle('on'); SFX.play('pop'); }
 function pickNeed(k){ W.need=k; document.querySelectorAll('.need button').forEach(b=>b.classList.toggle('on',+b.dataset.n===k)); SFX.play('ding'); updReq(); }
 function pickPrac(i){ W.prac=i; document.querySelectorAll('.prac button').forEach((b,j)=>b.classList.toggle('on',j===i)); SFX.play('tap'); updReq(); }
-function markFollow(byTimer){ W.follow=true; if(byTimer) W.timerDone=true; $('followArea').innerHTML=`<span class="follow-ok">✅ 따라 하기 완료!${byTimer?` (+${XP.follow} XP 타이머 보너스)`:''}</span>`; SFX.play('ding'); updReq(); if($('nextBtn')) $('nextBtn').classList.add('ready'); }
+function markFollow(byTimer){ W.follow=true; if(byTimer) W.timerDone=true; $('followArea').innerHTML=`<span class="follow-ok">✅ 따라 하기 완료!${byTimer&&!W.prevDone?` (+${XP.follow} XP 타이머 보너스)`:''}</span>${W.prevDone&&W.st.kind==='act'?'<button class="btn orange sm" onclick="quickReview()">⭐ 복습 완료하기</button>':''}`; SFX.play('ding'); updReq(); if($('nextBtn')) $('nextBtn').classList.add('ready'); }
 function reqList(){
   if(!W) return [];
   const st=W.st;
@@ -1866,14 +1946,14 @@ function startTimer(){
   const o=document.createElement('div'); o.id='timer'; document.body.appendChild(o);
   const R=104, C=2*Math.PI*R;
   const say=['좋아요! 천천히~','숨 쉬는 것 잊지 마요 🌬️','반동 없이 부드럽게!','멋져요! 거의 다 왔어요','아프면 바로 멈춰요 🙅'];
-  function render(){ o.innerHTML=`
+  const sq=VID_SEQ[a.n], vsrc=i=>vidUrl(sq?sq[i%sq.length][0]:a.n), pv=$('wsVid'); if(pv) pv.pause();
+  o.innerHTML=`<div class="tm-wrap"><div class="tm-v">${sq||VID[a.n]?`<video id="tVid" autoplay loop muted playsinline disablepictureinpicture onerror="this.outerHTML='<img src=&quot;'+IMG[${a.n}]+'&quot;>'"></video>`:`<img src="${IMG[a.n]}">`}</div><div class="tm-c" id="tBody"></div></div><div class="row-btns"><button class="btn ghost sm" style="flex:1" onclick="stopTimer()">그만하기</button></div>`;
+  function render(){ const tv=$('tVid'); if(tv&&(!pi||sq)){ tv.src=vsrc(pi); tv.play().catch(()=>{}); } $('tBody').innerHTML=`
     <div class="ph" id="tPh">${esc(phases[pi])}${phases.length>1?` <span style="opacity:.7;font-size:15px">(${pi+1}/${phases.length})</span>`:''}</div>
     <div class="sub">${esc(a.t)} · ${tm.h?'자세를 유지해요':'한 번 할 때마다 원을 톡! 눌러요'}</div>
     <div class="ring ${tm.r?'tapme':''}" id="tRing"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="${R}" stroke="#ffffff33" stroke-width="16" fill="none"/><circle id="tArc" cx="120" cy="120" r="${R}" stroke="#ffd23f" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset .3s"/></svg>
       <div class="big"><span id="tNum">${tm.h?tm.h:0}</span><small>${tm.h?'초':'/ '+tm.r+'회'}</small></div></div>
-    <div class="say" id="tSay">${say[0]}</div>
-    <img class="fox" src="${FOX}">
-    <div class="row-btns"><button class="btn ghost sm" style="flex:1" onclick="stopTimer()">그만하기</button></div>`; }
+    <div class="say" id="tSay">${say[0]}</div>`; }
   render();
   const setArc=f=>{ const el=$('tArc'); if(el) el.style.strokeDashoffset=C*(1-f); };
   const nextPhase=()=>{ pi++; if(pi>=phases.length){ finish(); return; } SFX.play('ding'); render(); $('tPh').classList.add('flash'); run(); };
@@ -1894,7 +1974,7 @@ function startTimer(){
   TMR_FINISH=()=>markFollow(true);
 }
 let TMR_FINISH=null;
-function stopTimer(done){ clearInterval(TMR); TMR=null; const o=$('timer'); if(o) o.remove(); if(done&&TMR_FINISH) TMR_FINISH(); TMR_FINISH=null; }
+function stopTimer(done){ clearInterval(TMR); TMR=null; const o=$('timer'); if(o) o.remove(); const pv=$('wsVid'); if(pv&&W&&(W.page||1)===1) pv.play().catch(()=>{}); if(done&&TMR_FINISH) TMR_FINISH(); TMR_FINISH=null; }
 
 /* ── checkpoint (부위 마스터 챌린지) ── */
 function sheetCp(st,prev){
@@ -1952,13 +2032,14 @@ async function submitSheet(){
   const before={lv:levelOf(s.xp).lv,badges:{...s.badges}};
   const rec=s.rec[k]||{xpGot:{},log:[]}; rec.xpGot=rec.xpGot||{}; rec.log=rec.log||[];
   let gain=[], firstTime=!rec.done;
-  if(firstTime){ rec.done=true; rec.date=t; gain.push(['활동 완료',XP[st.kind]]); }
+  if(firstTime){ rec.done=true; rec.date=t; gain.push(['활동 완료',XP[st.kind]]); rec.rv=[]; }
   else if(rec.done && rec.lastReview!==t && rec.date!==t){ rec.lastReview=t; gain.push(['복습 보너스',XP.review]); }
+  const sg=st.kind==='act'&&!firstTime?starReview(s,rec,t):null;
   if(st.kind==='act'){
     if(W.timerDone && !rec.xpGot.follow){ rec.xpGot.follow=1; gain.push(['타이머 완주',XP.follow]); }
     if((W.note||'').trim().length>=5 && !rec.xpGot.note){ rec.xpGot.note=1; gain.push(['한 줄 기록',XP.note]); }
     Object.assign(rec,{need:W.need,prac:W.prac,note:W.note.trim(),feels:W.feels,checks:W.checks});
-    rec.log.push({d:t,need:W.need,prac:W.prac,note:W.note.trim(),feels:W.feels});
+    rec.log.push(W.quick?{d:t,need:W.need,prac:W.prac,note:'',feels:[]}:{d:t,need:W.need,prac:W.prac,note:W.note.trim(),feels:W.feels});
   } else if(st.kind==='cp'){ Object.assign(rec,{best:W.best,note:(W.note||'').trim()}); rec.log.push({d:t,note:(W.note||'').trim()}); }
   else { Object.assign(rec,{zonesBetter:W.zonesBetter,keep:W.keep,note:(W.note||'').trim()}); rec.log.push({d:t,note:(W.note||'').trim()}); }
   s.rec[k]=rec;
@@ -1970,7 +2051,7 @@ async function submitSheet(){
   const after={lv:levelOf(s.xp).lv};
   const q=[];
   if(firstTime) q.push({type:'sent',st,gain});
-  else q.push({type:'saved',gain});
+  else q.push({type:'saved',gain,sg});
   if(after.lv>before.lv) q.push({type:'level',lv:after.lv});
   newB.forEach(b=>q.push({type:'badge',b}));
   newR.forEach(r=>q.push({type:'reward',r}));
@@ -2575,18 +2656,18 @@ async function renderReport(){
     <div class="stats" style="margin-top:12px">
       <div class="stat"><b>${n}</b><span>스탬프 /${STAMP_MAX}</span></div><div class="stat"><b>${streak(s)}</b><span>연속 활동일 🔥</span></div>
       <div class="stat"><b>${REWARDS.filter(r=>hasReward(s,r)).length}/${REWARDS.length}</b><span>받은 보상 🎁</span></div><div class="stat"><b>${Object.keys(s.days||{}).length}</b><span>활동한 날 📅</span></div></div>
-    <div class="pdf-actions"><button class="btn orange" onclick="makePDF('${ME}','share')">📤 PDF 보내기</button><button class="btn" onclick="makePDF('${ME}','save')">💾 PDF 저장</button></div>
     <div class="sec-title">📖 일상교육 ${eduDone(s)} / ${EDU_TOTAL}</div>
     <div class="card" style="display:flex;flex-wrap:wrap;gap:6px">${EDU.map(e=>{ const r=(s.edu||{})[e.id]; return `<span style="padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;${r&&r.done?`background:${e.l};color:${e.d}`:'background:#f3f1f8;color:#aaa'}">${r&&r.done?'✅':'⬜'} ${e.no}. ${esc(e.t)}${r&&r.ox?` · OX ${r.ox[0]}/${r.ox[1]}`:''}</span>`; }).join('')}</div>
     <div class="sec-title">🗺️ 부위별 진행</div>
     <div class="card">${ZONES.map(z=>{ const tot=ACTS.filter(a=>a.z===z.id).length+1; const d=STAGES.filter(st=>st.z===z.id&&isDone(s,st.key)).length; return `<div class="zbar"><span class="nm">${z.em} ${z.name}</span><span class="tr"><i style="width:${d/tot*100}%;background:${z.c}"></i></span><span class="v">${d}/${tot}</span></div>`; }).join('')}</div>
+    <div class="sec-title">🔁 스트레칭별 복습 · 모은 별 ${starSum(s)} / ${ACTS.length*3}</div>
+    <div class="card">${ACTS.filter(a=>isDone(s,'a'+a.n)).map(a=>{ const n=rvN(s,'a'+a.n); return `<div class="rv-row" onclick="tapStage('a${a.n}')"><span>${a.n}. ${esc(a.t)}</span><span class="ns">${starHTML(n)}</span><small>복습 ${n}회</small></div>`; }).join('')||'<div class="empty">스트레칭을 마치면 여기에서 복습 횟수를 볼 수 있어요</div>'}</div>
     <div class="sec-title">⭐ 나에게 꼭 필요한 스트레칭</div>
     <div class="card">${needs.length?needs.map(a=>`<div class="logi" onclick="tapStage('a${a.n}')"><img class="th" src="${IMG[a.n]}"><div style="flex:1"><div class="tt">${a.n}. ${esc(a.t)}</div><div class="mt">${ZBY(a.z).name} · 이번 주 ${PRAC[s.rec['a'+a.n].prac]||'-'} · 기록 ${s.rec['a'+a.n].log?.length||0}번</div></div><span>▶</span></div>`).join(''):'<div class="empty">스트레칭을 하고 ‘꼭 필요해요!’를 고르면 여기에 모여요 ⭐</div>'}</div>
     <div class="sec-title">🕒 최근 기록</div>
     <div class="card">${logs.length?logs.slice(0,30).map(l=>{ const st=STAGE(l.k); const a=st.act; return `<div class="logi"><img class="th" src="${a?IMG[a.n]:FOX_HEAD}"><div style="flex:1;min-width:0"><div class="tt">${esc(stageTitle(st))}</div><div class="mt">${l.d}${l.need!=null?' · '+NEED.find(x=>x.k===l.need).l:''}${l.prac!=null?' · 이번 주 '+PRAC[l.prac]:''}</div>${(l.feels&&l.feels.length)||l.note?`<div class="nt">${(l.feels||[]).join(' ')} ${esc(l.note||'')}</div>`:''}</div></div>`; }).join(''):'<div class="empty">아직 기록이 없어요. 로드맵에서 첫 미션을 시작해요! 🚀</div>'}</div>
-    <div class="sec-title">💾 기기 옮기기</div>
-    <div class="card" style="font-size:13px;color:var(--sub);font-weight:700;line-height:1.6">기록은 이 기기(브라우저)에 저장돼요. 다른 기기로 옮기려면 백업 파일을 내보내서 선생님께 드리거나, 선생님 모드에서 가져오기를 해요.
-      <div class="pdf-actions"><button class="btn ghost sm" onclick="exportBackup('${ME}')">📦 내 기록 백업 파일 내보내기</button></div></div>
+    <div class="sec-title">📱 화면 모양</div>
+    <div class="card" style="font-size:13px;color:var(--sub);font-weight:700;line-height:1.7">${uiPick('in')}<div style="margin-top:8px">어느 화면으로 해도 기록은 똑같이 이어져요. 다른 기기에서도 내 입장 코드로 들어오면 돼요.</div></div>
   </div>`;
 }
 
@@ -2605,7 +2686,7 @@ function pdfEdu(s){
     ${feelTxt||chkTxt?`<div style="margin-top:8px;font-size:12.5px;line-height:1.7;background:#f8f5fe;border-radius:10px;padding:8px 12px">${feelTxt?`<b>🧘 내 몸 느낌</b> ${esc(feelTxt)}<br>`:''}${chkTxt?`<b>🔍 자세 탐정 체크</b> ${esc(chkTxt)}`:''}</div>`:''}`;
 }
 async function makePDF(id,mode){
-  const s=DATA.students[id]; if(!s) return;
+  const s=DATA.students[id]; if(!s||ROLE!=='teacher') return;
   if(!window.jspdf||!window.html2canvas){ toast('PDF 도구를 불러오지 못했어요. 인쇄 화면으로 대신 열게요.'); return; }
   const ov=document.createElement('div'); ov.className='modal'; ov.innerHTML=`<div class="box" style="text-align:center"><img src="${FOX_SIT}" style="height:120px;animation:wave 1s infinite"><h3>PDF 만드는 중…</h3><p class="s" id="pdfProg">준비 중</p><div class="xpbar" style="height:14px"><i id="pdfBar" style="width:0%"></i></div></div>`; document.body.appendChild(ov);
   try{
@@ -2636,8 +2717,8 @@ async function makePDF(id,mode){
       <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">${ZONES.map(z=>{ const r=s.rec['cp'+z.id]; return `<div style="border:2px solid ${r?.done?z.c:'#eee'};border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;font-weight:800;${r?.done?'':'color:#bbb'}"><div style="font-size:26px">${r?.done?z.em:'🔒'}</div>${z.name}<br>${r?.done?fmtD(r.date):'-'}</div>`; }).join('')}</div>${pdfEdu(s)}`);
     pages.push(`
       <h4 style="margin-top:0">📋 스트레칭 실천 기록 (${done.length}/${ACTS.length})</h4>
-      <table class="ptab"><tr><th>#</th><th>스트레칭</th><th>부위</th><th>완료일</th><th>필요도</th><th>이번 주 실천</th><th>기록 수</th></tr>
-      ${ACTS.map(a=>{ const r=s.rec['a'+a.n]; return `<tr style="${r?.done?'':'color:#bbb'}"><td>${a.n}</td><td>${esc(a.t)}</td><td>${ZBY(a.z).name}</td><td>${r?.done?fmtD(r.date):'-'}</td><td>${r?.need!=null?['☆','★★','★★★'][r.need]:'-'}</td><td>${r?.prac!=null?PRAC[r.prac]:'-'}</td><td>${r?.log?.length||0}</td></tr>`; }).join('')}</table>
+      <table class="ptab"><tr><th>#</th><th>스트레칭</th><th>부위</th><th>완료일</th><th>필요도</th><th>이번 주 실천</th><th>복습</th><th>별</th></tr>
+      ${ACTS.map(a=>{ const r=s.rec['a'+a.n]; return `<tr style="${r?.done?'':'color:#bbb'}"><td>${a.n}</td><td>${esc(a.t)}</td><td>${ZBY(a.z).name}</td><td>${r?.done?fmtD(r.date):'-'}</td><td>${r?.need!=null?['☆','★★','★★★'][r.need]:'-'}</td><td>${r?.prac!=null?PRAC[r.prac]:'-'}</td><td>${r?.done?rvN(s,'a'+a.n)+'회':'-'}</td><td style="color:#e0a000">${r?.done?starHTML(rvN(s,'a'+a.n)):'-'}</td></tr>`; }).join('')}</table>
       <h4>🏅 획득한 배지 (${badgesGot.length}/${BADGES.length})</h4>
       <div style="display:flex;flex-wrap:wrap;gap:8px">${badgesGot.length?badgesGot.map(b=>`<span style="background:#fff6cf;border:2px solid #f3cf4a;border-radius:12px;padding:4px 10px;font-size:13px;font-weight:800">${b.e} ${b.n}</span>`).join(''):'<span style="color:#999;font-size:13px">아직 없어요</span>'}</div>`);
     // detail pages: 2 cards per page
@@ -2717,8 +2798,8 @@ function celebrate(q){
     after=()=>{ SFX.play('ding'); FX.burst(innerWidth/2,innerHeight/2-60,40); };
   }
   if(it.type==='saved'){
-    html=`<img src="${FOX_SIT}" style="height:140px"><h2>기록 저장 완료! 📒</h2><p>${it.gain.length?it.gain.map(g=>`+${g[1]} XP ${g[0]}`).join('<br>'):'오늘의 복습 보너스는 이미 받았어요.<br>기록은 잘 저장했어요!'}</p>`;
-    after=()=>{ SFX.play('ding'); if(it.gain.length) FX.burst(innerWidth/2,innerHeight/2,30); };
+    html=`<img src="${FOX_SIT}" style="height:140px"><h2>${it.sg&&!it.sg.why?(it.sg.up?'별을 받았어요! ⭐':'복습 완료! 👏'):'기록 저장 완료! 📒'}</h2>${it.sg?starCele(it.sg):''}<p>${it.gain.length?it.gain.map(g=>`+${g[1]} XP ${g[0]}`).join('<br>'):it.sg?'':'오늘의 복습 보너스는 이미 받았어요.<br>기록은 잘 저장했어요!'}</p>`;
+    after=()=>{ SFX.play(it.sg&&it.sg.up?'fanfare':'ding'); if(it.sg&&it.sg.up) FX.rain(120); if(it.gain.length) FX.burst(innerWidth/2,innerHeight/2,30); };
   }
   if(it.type==='level'){
     const L=LEVELS[it.lv-1];
@@ -2767,7 +2848,7 @@ function celebrate(q){
     btn='좋아요! 🙌';
   }
   if(it.type==='summit'){
-    html=`<div class="rays"></div><div style="font-size:90px;animation:popIn .8s cubic-bezier(.2,1.8,.4,1)">🏔️🏆</div><h2>튼튼산 정상 정복!</h2><img src="${FOX}" style="height:150px;animation:hop 1s infinite"><p>스트레칭 미션 ${TOTAL}개를 모두 해냈어요!<br>겨울방학 동안 정말 멋졌어요 👏<br>내 기록에서 PDF를 만들어 보내 보세요!</p>`;
+    html=`<div class="rays"></div><div style="font-size:90px;animation:popIn .8s cubic-bezier(.2,1.8,.4,1)">🏔️🏆</div><h2>튼튼산 정상 정복!</h2><img src="${FOX}" style="height:150px;animation:hop 1s infinite"><p>스트레칭 미션 ${TOTAL}개를 모두 해냈어요!<br>겨울방학 동안 정말 멋졌어요 👏</p>`;
     after=()=>{ SFX.play('fanfare'); FX.rain(300); };
     btn='최고! 🏆';
   }
@@ -2788,7 +2869,7 @@ function celebrate(q){
 function openTeacher(){ $('login').classList.add('hide'); $('teacher').classList.remove('hide'); renderTeacher(); }
 function renderTeacher(){
   const list=Object.values(DATA.students).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
-  $('teacher').innerHTML=`<div class="t-top"><h2>👩‍🏫 선생님 모드 · 학생 관리</h2><button class="icon-btn" onclick="closeTeacher()">✕</button></div>
+  $('teacher').innerHTML=`<div class="t-top"><h2>👩‍🔬 연구원 모드 · 학생 관리</h2><button class="icon-btn" onclick="closeTeacher()">✕</button></div>
    <div class="main"><div class="page">
     <div class="card" style="margin-bottom:12px"><b style="font-family:var(--disp)">➕ 학생 한 번에 등록</b>
       <div class="note-sm" style="margin:4px 0 8px">한 줄에 한 명씩 적어요. 실명 대신 <b>별명</b>을 추천해요. 등록하면 학생마다 <b>입장 코드</b>가 만들어져요.</div>
@@ -2801,15 +2882,16 @@ function renderTeacher(){
         + (SPECIAL.some(r=>hasReward(s,r))?`<div style="margin-top:2px">${miniSpecials(s)}</div>`:'')
         + (nxr?`<div><span class="kbadge n" style="display:inline-block;margin:1px">다음: ${nxr.e} ${RN(nxr)}개 (${nxr.n-n}개 남음)</span></div>`:'');
       return `<tr><td style="white-space:nowrap"><span class="av" style="background:${s.color}">${s.avatar}</span> <b>${esc(s.name)}</b></td><td style="white-space:nowrap"><b>${n}</b>/${STAMP_MAX}<div class="qs">${['good','mission','att'].map(k=>`<button onclick="quickStamp('${s.id}','${k}')" title="${STAMP_KINDS[k].n} +1">${STAMP_KINDS[k].e}</button>`).join('')}</div></td><td>📖 <b>${eduDone(s)}</b>/${EDU_TOTAL}</td><td>Lv.${levelOf(s.xp).lv}</td><td>${fmtD(s.lastLogin)}</td><td>${k}</td>
-       <td style="min-width:240px"><button class="tbtn" onclick="makePDF('${s.id}','save')">📄 PDF</button><button class="tbtn" onclick="stampAdmin('${s.id}')">📮 스탬프</button><button class="tbtn" onclick="openAdmin('${s.id}')">🔓 차시${personalOpenN(s)?` <b style="color:#3a8ee6">${personalOpenN(s)}</b>`:''}</button><button class="tbtn" onclick="showCodes('${s.id}')">🔑 코드</button><button class="tbtn" onclick="delStudent('${s.id}')">🗑</button></td></tr>`; }).join(''):'<tr><td colspan="7" class="empty">등록된 학생이 없어요</td></tr>'}
+       <td style="min-width:240px"><button class="tbtn" onclick="makePDF('${s.id}','save')">📄 PDF 저장</button><button class="tbtn" onclick="clipAdmin('${s.id}')">🎥 영상${clipKeys(s).length?` <b style="color:#e8590c">${clipKeys(s).length}</b>`:''}</button><button class="tbtn" onclick="stampAdmin('${s.id}')">📮 스탬프</button><button class="tbtn" onclick="openAdmin('${s.id}')">🔓 차시${personalOpenN(s)?` <b style="color:#3a8ee6">${personalOpenN(s)}</b>`:''}</button><button class="tbtn" onclick="showCodes('${s.id}')">🔑 코드</button><button class="tbtn" onclick="delStudent('${s.id}')">🗑</button></td></tr>`; }).join(''):'<tr><td colspan="7" class="empty">등록된 학생이 없어요</td></tr>'}
     </table>
     <div class="card" style="margin-top:12px"><b style="font-family:var(--disp)">⚙️ 설정 · 백업</b>
       <div class="pdf-actions">
-        <button class="btn ghost sm" onclick="changeTeacherPin()">🔒 선생님 비밀번호 변경</button>
+        <button class="btn ghost sm" onclick="changeTeacherPin()">🔒 연구원 비밀번호 변경</button>
         <button class="btn ghost sm" onclick="exportBackup()">📦 전체 백업 내보내기</button>
         <label class="btn ghost sm" style="display:inline-block">📥 백업 가져오기<input type="file" accept=".json" class="hide" onchange="importBackup(this.files[0])"></label>
       </div>
-      <div class="note-sm" style="margin-top:8px;line-height:1.6">· 모든 기록은 온라인 저장소에 저장되고, 학생 화면과 실시간으로 맞춰져요. 만약을 위해 가끔 백업도 해 주세요.<br>· 스탬프 보상: ${REWARDS.map(r=>`${RN(r)}개 ${r.name}`).join(' · ')} / 스탬프북 ${STAMP_MAX}칸<br>· 스탬프는 스트레칭·일상교육과 상관없이 선생님이 직접 줘요. 표의 👍 잘했어요 · 🎯 미션 성공 · ✋ 참석을 누르면 바로 1개, 취소는 ‘📮 스탬프’에서 해요. 학생이 접속 중이면 바로, 아니면 다음 로그인 때 스탬프 축하 화면을 봐요.<br>· 특별 배지는 스탬프 수에 따라 튼튼북 안에서 자동으로 생기고, 나머지 보상은 지급 후 ‘지급하기’를 눌러 표시해요.</div></div>
+      <div style="margin-top:10px">${uiPick('in')}</div>
+      <div class="note-sm" style="margin-top:8px;line-height:1.6">· 🎥 ${clipTotal()}<br>· 복습 별: 복습 1회 ★ · 3회 ★★ · 5회 ★★★ (처음 배운 날은 빼고, 하루에 서로 다른 스트레칭 3개까지)<br>· 모든 기록은 온라인 저장소에 저장되고, 학생 화면과 실시간으로 맞춰져요. 만약을 위해 가끔 백업도 해 주세요.<br>· 스탬프 보상: ${REWARDS.map(r=>`${RN(r)}개 ${r.name}`).join(' · ')} / 스탬프북 ${STAMP_MAX}칸<br>· 스탬프는 스트레칭·일상교육과 상관없이 선생님이 직접 줘요. 표의 👍 잘했어요 · 🎯 미션 성공 · ✋ 참석을 누르면 바로 1개, 취소는 ‘📮 스탬프’에서 해요. 학생이 접속 중이면 바로, 아니면 다음 로그인 때 스탬프 축하 화면을 봐요.<br>· 특별 배지는 스탬프 수에 따라 튼튼북 안에서 자동으로 생기고, 나머지 보상은 지급 후 ‘지급하기’를 눌러 표시해요.</div></div>
    </div></div>`;
 }
 function openCardHTML(sid){
@@ -2860,7 +2942,7 @@ async function exportBackup(only){
   const out={app:'tuntun-book',v:1,contentV:3,exported:new Date().toISOString(),students:{}};
   if(!only){ out.open=DATA.open||{edu:{},st:{}}; }
   const ids=only?[only]:Object.keys(DATA.students);
-  for(const id of ids){ const {uid:_u,...o}=DATA.students[id]; out.students[id]=o; }
+  for(const id of ids){ const {uid:_u,clips:_c,...o}=DATA.students[id]; out.students[id]=o; }
   const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`튼튼북_백업_${only?DATA.students[only].name+'_':''}${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1000);
 }
@@ -2871,6 +2953,108 @@ function importBackup(f){ if(!f) return; const r=new FileReader(); r.onload=asyn
 /* ════════════════════════════════════════════════════════════════
    ONLINE SYNC (Firebase) — 기록은 기기가 아니라 온라인 저장소에 저장
    ════════════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════════════
+   복습 별 (1·3·5회 → ⭐ 1·2·3개, 하루에 서로 다른 스트레칭 3개까지)
+   ════════════════════════════════════════════════════════════════ */
+const STAR_AT=[1,3,5], RV_DAY=3;
+function rvOf(r){ if(!r||!r.done) return []; if(Array.isArray(r.rv)) return r.rv; return [...new Set((r.log||[]).map(l=>l.d))].filter(d=>d&&d!==r.date).sort(); } // 예전 기록은 복습한 날 수로
+function rvN(s,k){ return rvOf(s.rec[k]).length; }
+function starOf(n){ return STAR_AT.filter(x=>n>=x).length; }
+function starHTML(n){ const c=starOf(n); return '★'.repeat(c)+(c<3?`<i>${'☆'.repeat(3-c)}</i>`:''); }
+function starSum(s){ return ACTS.reduce((a,x)=>a+starOf(rvN(s,'a'+x.n)),0); }
+function rvToday(s){ const t=today(); return ACTS.filter(a=>rvOf(s.rec['a'+a.n]).includes(t)).length; }
+function starNext(n){ const x=STAR_AT.find(v=>v>n); return x?`${x-n}번 더 하면 별 ${STAR_AT.indexOf(x)+1}개!`:'별 3개 완성! 🎉'; }
+function starReview(s,rec,t){
+  const old=rvOf(rec); rec.rv=[...old]; let why='';
+  if(rec.date===t) why='first'; else if(old.includes(t)) why='same'; else if(rvToday(s)>=RV_DAY) why='limit'; else if(!W.follow) why='follow';
+  if(!why) rec.rv.push(t);
+  return {n:rec.rv.length,why,up:starOf(rec.rv.length)>starOf(old.length),left:Math.max(0,RV_DAY-rvToday(s))};
+}
+function starCele(g){ const m={first:'처음 배운 날이라 별은 내일부터 모을 수 있어요!',same:'이 스트레칭은 오늘 이미 복습했어요. 내일 또 하면 별에 더해져요!',limit:'오늘 복습 3개를 모두 채웠어요. 내일 또 만나요 🦊',follow:'타이머로 따라 하면 복습 횟수에 더해져요!'}[g.why];
+  return `<div class="star-up">${starHTML(g.n)}</div><p>${m||`<b>복습 ${g.n}회</b> · ${starNext(g.n)}<br>${g.left?`오늘은 ${g.left}개 더 복습할 수 있어요`:'오늘 복습 끝! 내일 또 만나요 🦊'}`}</p>`; }
+function starBar(s){ const t=Math.min(RV_DAY,rvToday(s)); return `<div class="star-bar"><span>⭐ 모은 별 <b>${starSum(s)}</b> / ${ACTS.length*3}</span><span class="td">${t>=RV_DAY?'오늘 복습 끝! 내일 또 만나요 🦊':`오늘 복습 ${t} / ${RV_DAY}`}</span></div>`; }
+function starBox(prev){ const n=rvOf(prev).length; return prev.done?`<div class="star-box"><span class="ns">${starHTML(n)}</span><span>복습 ${n}회 · ${starNext(n)}</span></div>`:''; }
+function quickReview(){ if(!W) return; W.quick=true; submitSheet(); if(W) W.quick=false; }
+
+/* ════════════════════════════════════════════════════════════════
+   화면 모양: 모바일용 / PC용 (기기마다 따로 기억, 기록은 같아요)
+   ════════════════════════════════════════════════════════════════ */
+let UI=innerWidth>=1024&&matchMedia('(hover:hover)').matches?'pc':'mo';
+function uiPick(cls=''){ return `<div class="ui-pick ${cls}"><button data-ui="mo" class="${UI==='mo'?'on':''}" onclick="setUI('mo')">📱 모바일용</button><button data-ui="pc" class="${UI==='pc'?'on':''}" onclick="setUI('pc')">🖥️ PC용</button></div>`; }
+function applyUI(){ document.body.classList.toggle('pc',UI==='pc'); document.querySelectorAll('.ui-pick button').forEach(b=>b.classList.toggle('on',b.dataset.ui===UI));
+  document.querySelector('meta[name=viewport]').content=UI==='pc'&&Math.min(screen.width,screen.height)<900?'width=1180':'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'; }
+function setUI(v){ if(v===UI) return; UI=v; prefSave(); applyUI(); SFX.play('tap'); if(ROLE==='student'&&!$('app').classList.contains('hide')){ const m=$('main'); m.innerHTML=''; go(TAB); } }
+/* PC용 로드맵: 부위마다 가로로 걷는 길 */
+function pcLayout(){
+  const K=Math.max(3,Math.min(6,Math.floor(((innerWidth<1000?1180:innerWidth)-196-300-90)/136))), RH=208,TOP=250,BOT=175, pos=[]; let row=0;
+  const put=L=>{ const n=L.length, rev=row%2===1; L.forEach((st,c)=>{ const x=(c+.5)/n*100; pos[st.idx]={x:rev?100-x:x,row}; }); row++; };
+  ZONES.forEach(z=>{ const L=STAGES.filter(st=>st.z===z.id), k=Math.ceil(L.length/K), m=Math.ceil(L.length/k); for(let i=0;i<L.length;i+=m) put(L.slice(i,i+m)); });
+  put(STAGES.filter(st=>st.kind==='final')); const H=TOP+(row-1)*RH+BOT;
+  return {H,BOT,TOP,P:i=>({x:pos[i].x,y:H-BOT-pos[i].row*RH+(STAGES[i].kind==='final'?-10:0)})};
+}
+
+/* ════════════════════════════════════════════════════════════════
+   내 스트레칭 영상 (30초까지, 작게 줄여서 저장 · 본인과 연구원만 볼 수 있음)
+   ════════════════════════════════════════════════════════════════ */
+const CLIP_SEC=30, CLIP_PART=900000, CLIP_PARTS=10, CLIP_URL={};
+const clipRef=(sid,k,i)=>FS.collection('students').doc(sid).collection('clips').doc(k+'_'+i);
+const mb=b=>(b/1048576).toFixed(1)+'MB';
+const within=(p,ms)=>Promise.race([p,new Promise((_,x)=>setTimeout(()=>x({code:'network'}),ms))]);
+function clipErr(e){ console.error(e); return e.ko||(e.code==='permission-denied'?'저장 권한이 없어요. 선생님께 알려 주세요. (Firebase 규칙을 새로 게시해야 해요)':e.code==='resource-exhausted'?'오늘 저장할 수 있는 양을 다 썼어요. 내일 다시 해 주세요.':'인터넷 연결을 확인하고 다시 해 주세요.'); }
+function clipPane(k){ const c=(stu().clips||{})[k];
+  return `<div class="box sec clip"><div class="box-h"><span class="ic">🎥</span>내가 하는 스트레칭 영상</div>
+    ${c?`<div id="clipV"><button class="btn orange" style="flex:none" onclick="clipShow()">▶ 내 영상 보기</button><div class="note-sm">${fmtD(c.d)}에 올렸어요 · ${c.dur}초</div></div>`:`<div class="clip-empty"><div class="e">🤸</div>스스로 스트레칭하는 모습을 찍어서 올려 봐요!<br>영상은 <b>30초까지</b> 저장돼요.</div>`}
+    <div class="clip-btns">${matchMedia('(pointer:coarse)').matches?`<label class="btn">📷 지금 찍기<input type="file" accept="video/*" capture="environment" class="hide" onchange="clipPick(this)"></label>`:''}<label class="btn ${matchMedia('(pointer:coarse)').matches?'ghost':''}">📁 ${c?'다른 영상으로 바꾸기':'영상 고르기'}<input type="file" accept="video/*" class="hide" id="clipIn" onchange="clipPick(this)"></label>${c?'<button class="btn ghost" onclick="clipDel()">🗑 지우기</button>':''}</div>
+    <div class="safe">🔒 <b>나와 선생님만</b> 볼 수 있어요. 소리는 저장하지 않아요.<br>🙋 찍기 전에 부모님이나 선생님께 먼저 말해요. 다른 친구가 나오지 않게 찍어요.</div></div>`; }
+function clipRedraw(k){ if(W&&W.k===k&&$('wsP3')) $('wsP3').innerHTML=clipPane(k); }
+async function clipLoad(sid,k,c){ const key=sid+k+c.ver; if(CLIP_URL[key]) return CLIP_URL[key];
+  const L=await within(Promise.all(Array.from({length:c.n},(_,i)=>clipRef(sid,k,i).get({source:'server'}))),60000);
+  if(L.some(d=>!d.exists||d.data().ver!==c.ver)) throw {ko:'영상이 다 저장되지 않았어요. 다시 올려 주세요.'};
+  return CLIP_URL[key]=URL.createObjectURL(new Blob(L.map(d=>d.data().b.toUint8Array()),{type:c.mime.split(';')[0]})); }
+const clipTag=u=>`<video class="clipv" src="${u}" controls autoplay loop muted playsinline onerror="this.outerHTML='<div class=&quot;clip-empty&quot;>이 기기에서는 재생할 수 없는 영상이에요.<br>컴퓨터 크롬에서 열어 주세요.</div>'"></video>`;
+async function clipShow(){ const k=W&&W.k, c=k&&(stu().clips||{})[k], el=$('clipV'); if(!c||!el) return; el.innerHTML='<div class="empty">영상을 불러오는 중… ⏳</div>';
+  try{ const u=await clipLoad(ME,k,c); if($('clipV')===el) el.innerHTML=clipTag(u); }catch(e){ if($('clipV')===el){ clipRedraw(k); toast('⚠️ '+clipErr(e),4000); } } }
+async function clipWipe(sid,k,from,to){ await Promise.all(Array.from({length:Math.max(0,to-from)},(_,i)=>clipRef(sid,k,from+i).delete())); }
+async function clipDel(){ const k=W&&W.k, s=stu(), c=k&&(s.clips||{})[k]; if(!c||!confirm('이 영상을 지울까요? 되돌릴 수 없어요.')) return;
+  try{ await within(clipWipe(ME,k,0,c.n),30000); delete s.clips[k]; saveData(); clipRedraw(k); toast('영상을 지웠어요'); }catch(e){ toast('⚠️ '+clipErr(e),4000); } }
+/* 화면에 재생하면서 작은 크기(긴 쪽 640px)로 다시 녹화 */
+function clipMake(v,file,prog){ return new Promise((res,rej)=>{
+  const fail=ko=>rej({ko}); if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream) return fail('이 기기에서는 영상을 줄일 수 없어요. 인터넷 앱을 업데이트하거나 다른 기기로 해 주세요.');
+  const url=URL.createObjectURL(file), wd=setTimeout(()=>{ if(!v.videoWidth) fail('이 영상은 열 수 없어요. 다른 영상으로 해 주세요.'); },15000);
+  v.onerror=()=>fail('이 영상은 열 수 없어요. 다른 영상으로 해 주세요.'); v.muted=true; v.playsInline=true; v.src=url;
+  v.onloadeddata=async()=>{ clearTimeout(wd); v.onloadeddata=null; if(!v.videoWidth) return fail('영상 파일이 아니에요.');
+    try{ const q=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight)), cv=document.createElement('canvas'); cv.width=Math.round(v.videoWidth*q/2)*2; cv.height=Math.round(v.videoHeight*q/2)*2; const c=cv.getContext('2d'); c.drawImage(v,0,0,cv.width,cv.height);
+      const mime=['video/mp4;codecs=avc1.42E01E','video/webm;codecs=vp8','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m)), out=[];
+      const mr=new MediaRecorder(cv.captureStream(24),{mimeType:mime,videoBitsPerSecond:600000}); let over=false, last=0;
+      const vis=()=>{ if(over) return; if(document.hidden){ v.pause(); if(mr.state==='recording') mr.pause(); } else { if(mr.state==='paused') mr.resume(); v.play().catch(()=>{}); } };
+      const stop=()=>{ if(over) return; over=true; document.removeEventListener('visibilitychange',vis); last=Math.min(CLIP_SEC,v.currentTime); v.pause(); if(mr.state!=='inactive') mr.stop(); };
+      mr.ondataavailable=e=>{ if(e.data&&e.data.size) out.push(e.data); }; mr.onerror=()=>{ stop(); fail('영상을 줄이다 문제가 생겼어요. 다시 해 주세요.'); };
+      mr.onstop=()=>{ URL.revokeObjectURL(url); const b=new Blob(out,{type:mime}); if(last<1||!b.size) return fail('영상이 너무 짧아요. 1초보다 길게 찍어 주세요.'); if(b.size>CLIP_PART*CLIP_PARTS) return fail('영상이 너무 커요. 더 짧게 찍어 주세요.'); res({blob:b,mime,dur:Math.round(last)}); };
+      document.addEventListener('visibilitychange',vis); v.onended=stop; mr.start(1000); await v.play();
+      const tick=()=>{ if(over) return; if(!v.isConnected){ stop(); return; } c.drawImage(v,0,0,cv.width,cv.height); const D=Math.min(CLIP_SEC,isFinite(v.duration)?v.duration:CLIP_SEC); prog(Math.min(1,v.currentTime/D)); if(v.currentTime>=CLIP_SEC) return stop(); requestAnimationFrame(tick); }; tick();
+    }catch(e){ console.error(e); fail('이 기기에서는 영상을 줄일 수 없어요. 다른 기기로 해 주세요.'); } }; }); }
+async function clipPick(inp){ const f=inp.files[0]; inp.value=''; if(!f||!W) return; const k=W.k, sid=ME;
+  const m=document.createElement('div'); m.className='modal'; m.innerHTML=`<div class="box clip"><h3 id="cpT">🎬 영상을 준비하는 중…</h3><p class="s" id="cpS">작은 크기로 줄이고 있어요. 이 화면을 켜 두세요!</p><video class="clipv" id="cpV" muted playsinline></video><div class="xpbar" style="height:14px"><i id="cpB" style="width:0;transition:none"></i></div><div class="row-btns"><button class="btn ghost" id="cpX">취소</button><button class="btn orange hide" id="cpOk">⬆️ 올리기</button></div></div>`;
+  document.body.appendChild(m); const q=x=>m.querySelector(x), bar=p=>q('#cpB').style.width=p*100+'%', gone=()=>!m.isConnected; q('#cpX').onclick=()=>m.remove();
+  try{ const r=await clipMake(q('#cpV'),f,bar); if(gone()) return; const pu=URL.createObjectURL(r.blob), v=q('#cpV');
+    v.onloadeddata=v.onended=v.onerror=null; v.src=pu; v.loop=true; v.play().catch(()=>{}); bar(0); q('#cpT').textContent='이 영상을 올릴까요?'; q('#cpS').textContent=`${r.dur}초 · ${mb(r.blob.size)} · 소리 없음`; q('#cpOk').classList.remove('hide');
+    q('#cpOk').onclick=async()=>{ q('#cpOk').classList.add('hide'); q('#cpX').classList.add('hide'); q('#cpT').textContent='⬆️ 올리는 중…'; q('#cpS').textContent='다 올라갈 때까지 화면을 켜 두세요!';
+      try{ const old=(DATA.students[sid].clips||{})[k], u=new Uint8Array(await r.blob.arrayBuffer()), n=Math.ceil(u.length/CLIP_PART), ver=uid();
+        PENDW++; try{ for(let i=0;i<n;i++){ await within(clipRef(sid,k,i).set({ver,b:firebase.firestore.Blob.fromUint8Array(u.slice(i*CLIP_PART,(i+1)*CLIP_PART))}),90000); if(gone()) return; bar((i+1)/n); }
+          if(old&&old.n>n) await within(clipWipe(sid,k,n,old.n),30000); } finally{ PENDW--; }
+        const s=DATA.students[sid]; if(ME!==sid||!s) return; s.clips=s.clips||{}; s.clips[k]={d:today(),n,size:u.length,dur:r.dur,mime:r.mime,ver}; CLIP_URL[sid+k+ver]=pu; saveData(); m.remove(); clipRedraw(k); SFX.play('fanfare'); FX.burst(innerWidth/2,innerHeight/2,60); toast('영상을 올렸어요! 정말 멋져요 👏',3000);
+      }catch(e){ if(gone()) return; m.remove(); toast('⚠️ '+clipErr(e),5000); } };
+  }catch(e){ if(gone()) return; m.remove(); toast('⚠️ '+(e.ko||'영상을 준비하지 못했어요'),5000); } }
+/* 연구원: 학생이 올린 영상 보기 */
+function clipKeys(s){ return ACTS.map(a=>'a'+a.n).filter(k=>s.clips&&s.clips[k]); }
+function clipTotal(){ let n=0,b=0; Object.values(DATA.students).forEach(s=>clipKeys(s).forEach(k=>{ n++; b+=s.clips[k].size; })); return `학생 영상 ${n}개 · ${mb(b)} (무료 저장 공간은 약 1,000MB)`; }
+function clipAdmin(sid){ const m=document.createElement('div'); m.className='modal'; let cur=null;
+  const draw=()=>{ const s=DATA.students[sid]; if(!s){ m.remove(); return; } m.innerHTML=`<div class="box clip" style="max-width:560px"><h3>🎥 ${esc(s.name)} 학생의 스트레칭 영상</h3><div id="caV"></div><div>${clipKeys(s).map(k=>{ const c=s.clips[k]; return `<div class="clip-row"><span>${k.slice(1)}. ${esc(STAGE(k).act.t)}<small>${fmtD(c.d)} · ${c.dur}초 · ${mb(c.size)}</small></span><button class="tbtn" data-p="${k}">▶ 보기</button><button class="tbtn" data-d="${k}">🗑</button></div>`; }).join('')||'<div class="empty">아직 올린 영상이 없어요</div>'}</div><div class="row-btns"><button class="btn" id="caX">닫기</button></div></div>`; m.querySelector('#caX').onclick=()=>{ m.remove(); renderTeacherKeep(); }; };
+  m.onclick=async e=>{ const b=e.target.closest('button'), s=DATA.students[sid]; if(!b||!s) return; const p=b.dataset.p, d=b.dataset.d, V=m.querySelector('#caV');
+    if(p){ cur=p; V.innerHTML='<div class="empty">영상을 불러오는 중… ⏳</div>'; try{ const u=await clipLoad(sid,p,s.clips[p]); if(cur===p) V.innerHTML=clipTag(u); }catch(x){ V.innerHTML=''; toast('⚠️ '+clipErr(x),4000); } }
+    if(d&&confirm('이 영상을 지울까요? 되돌릴 수 없어요.')){ try{ await track(FS.collection('students').doc(sid).update(new firebase.firestore.FieldPath('clips',d),firebase.firestore.FieldValue.delete())); await clipWipe(sid,d,0,s.clips&&s.clips[d]?s.clips[d].n:CLIP_PARTS); if(DATA.students[sid].clips) delete DATA.students[sid].clips[d]; cur=null; draw(); }catch(x){} } };
+  draw(); document.body.appendChild(m); }
+
 const FB_CFG={apiKey:"AIzaSyCv_iFGZF6ER5pCPKcrEjJsRHn09utV-j0",authDomain:"ttbook-9def3.firebaseapp.com",projectId:"ttbook-9def3",storageBucket:"ttbook-9def3.firebasestorage.app",messagingSenderId:"552589068565",appId:"1:552589068565:web:b5c12569e074c2583d011c"};
 const STU_DOMAIN='student.ttbook-9def3.firebaseapp.com';
 const FBA=firebase.initializeApp(FB_CFG), AUTH=FBA.auth(), FS=FBA.firestore();
@@ -2878,16 +3062,16 @@ const MAKER=firebase.initializeApp(FB_CFG,'maker').auth(); // 학생 계정을 �
 FS.settings({ignoreUndefinedProperties:true,merge:true}); /*EMU*/
 MAKER.setPersistence('none');
 let ROLE=null, CODES={}, LAST={}, LAST_CLASS='', UNSUB=[], PENDW=0, BOOTED=false, LOGIN_MSG='';
-const F_STU=['rec','edu','axp','days','badges','stats','rewards','seen','lastLogin'];
+const F_STU=['rec','edu','axp','days','badges','stats','rewards','seen','lastLogin','clips'];
 const F_TEA=['name','avatar','color','created','stamps','open','given'];
-const F_MAP=['rec','edu','days','badges','stats','rewards'];
+const F_MAP=['rec','edu','days','badges','stats','rewards','clips'];
 function canon(o){ return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v); }
 function toCloud(s){ const n=(s.stamps||[]).length; return JSON.parse(JSON.stringify({name:s.name,avatar:s.avatar,color:s.color,created:s.created||today(),stamps:s.stamps||[],open:s.open||{edu:{},st:{}},given:s.given||{},
-  rec:s.rec||{},edu:s.edu||{},axp:Math.max(0,(s.xp||0)-n*XP.stamp),days:s.days||{},badges:s.badges||{},stats:s.stats||{},rewards:s.rewards||{},seen:s.seen||0,lastLogin:s.lastLogin||''})); }
+  rec:s.rec||{},edu:s.edu||{},axp:Math.max(0,(s.xp||0)-n*XP.stamp),days:s.days||{},badges:s.badges||{},stats:s.stats||{},rewards:s.rewards||{},seen:s.seen||0,lastLogin:s.lastLogin||'',clips:s.clips||{}})); }
 /* 온라인 기록 → 화면에서 쓰는 학생 객체 (같은 객체를 유지) */
 function fromCloud(id,d){
   const s=DATA.students[id]=DATA.students[id]||{id}; Object.keys(s).forEach(k=>delete s[k]);
-  Object.assign(s,{rec:{},edu:{},days:{},badges:{},stats:{},rewards:{},given:{},stamps:[],open:{edu:{},st:{}},seen:0},JSON.parse(JSON.stringify(d)),{id});
+  Object.assign(s,{rec:{},edu:{},days:{},badges:{},stats:{},rewards:{},given:{},stamps:[],open:{edu:{},st:{}},seen:0,clips:{}},JSON.parse(JSON.stringify(d)),{id});
   const n=s.stamps.length; s.xp=(s.axp||0)+n*XP.stamp; delete s.axp; if(s.seen>n) s.seen=n;
   REWARDS.forEach(r=>{ if(n<r.n&&!s.given[r.id]) delete s.rewards[r.id]; });
   return s;
@@ -2897,21 +3081,21 @@ addEventListener('beforeunload',e=>{ if(PENDW){ e.preventDefault(); e.returnValu
 function pushStudent(id){
   const s=DATA.students[id], old=LAST[id]; if(!s||!old) return;
   const cur=toCloud(s), args=[], P=(...a)=>new firebase.firestore.FieldPath(...a), DEL=firebase.firestore.FieldValue.delete();
-  (ROLE==='teacher'?F_TEA:F_STU).forEach(f=>{
+  (ROLE==='teacher'?F_TEA:F_STU).forEach(f=>{ if(old[f]===undefined&&F_MAP.includes(f)) old[f]={};
     if(canon(cur[f])===canon(old[f])) return;
     if(F_MAP.includes(f)&&old[f]){ new Set([...Object.keys(cur[f]),...Object.keys(old[f])]).forEach(k=>{ if(canon(cur[f][k])===canon(old[f][k])) return; args.push(P(f,k),k in cur[f]?cur[f][k]:DEL); }); }
     else args.push(P(f),cur[f]);
     old[f]=cur[f]; });
   if(args.length) track(FS.collection('students').doc(id).update(...args));
 }
-function prefSave(){ try{ localStorage.setItem('tuntun_online_pref',JSON.stringify({sound:DATA.sound})); }catch(e){} }
+function prefSave(){ try{ localStorage.setItem('tuntun_online_pref',JSON.stringify({sound:DATA.sound,ui:UI})); }catch(e){} }
 function saveData(){
   prefSave(); if(!ROLE) return;
   if(ROLE==='student'){ if(ME) pushStudent(ME); return; }
   Object.keys(DATA.students).forEach(pushStudent);
   const o=JSON.parse(JSON.stringify(DATA.open||{edu:{},st:{}})), c=canon(o); if(LAST_CLASS&&c!==LAST_CLASS){ LAST_CLASS=c; track(FS.collection('class').doc('main').set({open:o})); }
 }
-function loadData(){ try{ const j=JSON.parse(localStorage.getItem('tuntun_online_pref')||'null'); if(j) DATA.sound=j.sound; }catch(e){} }
+function loadData(){ try{ const j=JSON.parse(localStorage.getItem('tuntun_online_pref')||'null'); if(j){ DATA.sound=j.sound; if(j.ui) UI=j.ui; } }catch(e){} }
 function resetLocal(){ UNSUB.forEach(f=>f()); UNSUB=[]; ROLE=null; ME=null; DATA.students={}; DATA.open={edu:{},st:{}}; CODES={}; LAST={}; LAST_CLASS=''; }
 
 /* 화면 갱신 */
@@ -2944,7 +3128,7 @@ async function codeLogin(){
 }
 function openTeacherLogin(){
   const m=document.createElement('div'); m.className='modal';
-  m.innerHTML=`<div class="box"><h3>👩‍🏫 선생님 로그인</h3><form id="tlF"><label class="lbl">이메일</label><input class="field" id="tlE" type="email" autocomplete="username"><label class="lbl">비밀번호</label><input class="field" id="tlP" type="password" autocomplete="current-password"><div class="err" id="tlErr"></div>
+  m.innerHTML=`<div class="box"><h3>👩‍🔬 연구원 로그인</h3><form id="tlF"><label class="lbl">이메일</label><input class="field" id="tlE" type="email" autocomplete="username"><label class="lbl">비밀번호</label><input class="field" id="tlP" type="password" autocomplete="current-password"><div class="err" id="tlErr"></div>
     <div class="row-btns"><button type="button" class="btn ghost" id="tlX">취소</button><button class="btn" id="tlGo">로그인</button></div></form></div>`;
   document.body.appendChild(m); m.querySelector('#tlX').onclick=()=>m.remove();
   m.querySelector('#tlF').onsubmit=async e=>{ e.preventDefault(); const go=m.querySelector('#tlGo'); go.disabled=true;
@@ -2965,7 +3149,7 @@ function startStudent(u){
 }
 function failS(e){ console.error(e); leave(e.code==='permission-denied'?'들어갈 수 없어요. 선생님께 새 코드를 받아 주세요.':'연결하지 못했어요. 인터넷을 확인해 주세요.'); }
 function startTeacher(u){
-  let ok=false; const bad=e=>{ console.error(e); if(ROLE!=='teacher') return; leave(e.code==='permission-denied'?'선생님 권한이 없어요. Firebase 규칙의 선생님 UID를 확인해 주세요. (내 UID: '+u.uid+')':'연결하지 못했어요: '+(e.message||'')); };
+  let ok=false; const bad=e=>{ console.error(e); if(ROLE!=='teacher') return; leave(e.code==='permission-denied'?'연구원 권한이 없어요. Firebase 규칙의 연구원 UID를 확인해 주세요. (내 UID: '+u.uid+')':'연결하지 못했어요: '+(e.message||'')); };
   UNSUB.push(FS.collection('class').doc('main').onSnapshot(d=>{ const o=d.exists&&d.data().open||{edu:{},st:{}}, c=canon(o); if(c===LAST_CLASS) return; LAST_CLASS=c; DATA.open=o; redrawTeacher(); },bad));
   UNSUB.push(FS.collection('codes').onSnapshot(q=>{ CODES={}; q.forEach(d=>CODES[d.id]=d.data().code); },bad));
   UNSUB.push(FS.collection('students').onSnapshot(q=>{
@@ -2981,7 +3165,7 @@ async function dropAccount(code){ try{ const c=await MAKER.signInWithEmailAndPas
 async function putStudent(s){ // 새 학생 또는 가져온 학생 저장
   const id=s.id, ref=FS.collection('students').doc(id), had=LAST[id]; let uid=had&&had.uid, acc=null;
   if(!uid){ acc=await makeAccount(); uid=acc.uid; }
-  try{ const b=FS.batch(); b.set(ref,{...toCloud(s),uid}); if(acc) b.set(FS.collection('codes').doc(id),{code:acc.code}); await track(b.commit()); }
+  try{ const b=FS.batch(); b.set(ref,{...toCloud(s),uid,clips:had&&had.clips||{}}); if(acc) b.set(FS.collection('codes').doc(id),{code:acc.code}); await track(b.commit()); }
   catch(e){ if(acc) await acc.user.delete().catch(()=>{}); throw e; }
 }
 let BUSY=false;
@@ -3010,7 +3194,8 @@ function showCodes(id){
     if(c) showCodes(id); };
 }
 async function delStudent(id){ const s=DATA.students[id]; if(!confirm(`${s.name} 학생과 모든 기록을 삭제할까요? 되돌릴 수 없어요.`)) return; const code=CODES[id];
-  await busy('삭제하는 중…',[id],async()=>{ const b=FS.batch(); b.delete(FS.collection('students').doc(id)); b.delete(FS.collection('codes').doc(id)); await track(b.commit()); if(code) await dropAccount(code); }); }
+  await busy('삭제하는 중…',[id],async()=>{ const b=FS.batch(); b.delete(FS.collection('students').doc(id)); b.delete(FS.collection('codes').doc(id)); await track(b.commit()); if(code) await dropAccount(code);
+    for(const a of ACTS) await clipWipe(id,'a'+a.n,0,s.clips&&s.clips['a'+a.n]?CLIP_PARTS:1).catch(()=>{}); }); }
 function changeTeacherPin(){ const u=AUTH.currentUser; if(!confirm(`${u.email} 주소로 비밀번호 변경 메일을 보낼까요?`)) return; AUTH.sendPasswordResetEmail(u.email).then(()=>toast('메일을 보냈어요. 메일함을 확인해 주세요')).catch(e=>toast('보내지 못했어요: '+e.code)); }
 async function importStudents(j){
   const L=Object.values(j.students||{}).map(s=>{ const o=Object.values(DATA.students).find(x=>x.name===s.name); s=JSON.parse(JSON.stringify(s)); if(o) s.id=o.id; const n=s.stamps.length; s.seen=Math.max(0,n-(s.pend&&s.pend.s||0)); return s; });
@@ -3027,7 +3212,7 @@ function bootOnline(){ AUTH.onAuthStateChanged(u=>{ BOOTED=true; const keep=LOGI
 /* ════════════════════════════════════════════════════════════════
    BOOT
    ════════════════════════════════════════════════════════════════ */
-(async function(){ loadData(); renderLogin(); bootOnline(); addEventListener('resize',()=>{ if(!$('app').classList.contains('hide')&&TAB==='map'&&!W) renderMap(); }); })();
+(async function(){ loadData(); applyUI(); renderLogin(); bootOnline(); addEventListener('resize',()=>{ if(!$('app').classList.contains('hide')&&TAB==='map'&&!W) renderMap(); }); })();
 </script>
 </body>
 </html>
