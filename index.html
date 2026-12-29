@@ -2720,9 +2720,9 @@ async function makePDF(id,mode){
       <h4>👑 부위 마스터 챌린지</h4>
       <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">${ZONES.map(z=>{ const r=s.rec['cp'+z.id]; return `<div style="border:2px solid ${r?.done?z.c:'#eee'};border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;font-weight:800;${r?.done?'':'color:#bbb'}"><div style="font-size:26px">${r?.done?z.em:'🔒'}</div>${z.name}<br>${r?.done?fmtD(r.date):'-'}</div>`; }).join('')}</div>${pdfEdu(s)}`);
     pages.push(`
-      <h4 style="margin-top:0">📋 스트레칭 실천 기록 (${done.length}/${ACTS.length})</h4>
-      <table class="ptab"><tr><th>#</th><th>스트레칭</th><th>부위</th><th>완료일</th><th>필요도</th><th>이번 주 실천</th><th>복습</th><th>별</th></tr>
-      ${ACTS.map(a=>{ const r=s.rec['a'+a.n]; return `<tr style="${r?.done?'':'color:#bbb'}"><td>${a.n}</td><td>${esc(a.t)}</td><td>${ZBY(a.z).name}</td><td>${r?.done?fmtD(r.date):'-'}</td><td>${r?.need!=null?['☆','★★','★★★'][r.need]:'-'}</td><td>${r?.prac!=null?PRAC[r.prac]:'-'}</td><td>${r?.done?rvN(s,'a'+a.n)+'회':'-'}</td><td style="color:#e0a000">${r?.done?starHTML(rvN(s,'a'+a.n)):'-'}</td></tr>`; }).join('')}</table>
+      <h4 style="margin-top:0">📋 스트레칭 실천 기록 (${done.length}/${ACTS.length})${clipDays(s)?` · 🎥 내 영상 ${clipDays(s)}개`:''}</h4>
+      <table class="ptab"><tr><th>#</th><th>스트레칭</th><th>부위</th><th>완료일</th><th>필요도</th><th>이번 주 실천</th><th>복습</th><th>별</th><th>내 영상</th></tr>
+      ${ACTS.map(a=>{ const r=s.rec['a'+a.n]; return `<tr style="${r?.done?'':'color:#bbb'}"><td>${a.n}</td><td>${esc(a.t)}</td><td>${ZBY(a.z).name}</td><td>${r?.done?fmtD(r.date):'-'}</td><td>${r?.need!=null?['☆','★★','★★★'][r.need]:'-'}</td><td>${r?.prac!=null?PRAC[r.prac]:'-'}</td><td>${r?.done?rvN(s,'a'+a.n)+'회':'-'}</td><td style="color:#e0a000">${r?.done?starHTML(rvN(s,'a'+a.n)):'-'}</td><td style="color:#5b43a8;white-space:nowrap">${clipDay(s,'a'+a.n)?'🎥 '+fmtD(clipDay(s,'a'+a.n)):'-'}</td></tr>`; }).join('')}</table>
       <h4>🏅 획득한 배지 (${badgesGot.length}/${BADGES.length})</h4>
       <div style="display:flex;flex-wrap:wrap;gap:8px">${badgesGot.length?badgesGot.map(b=>`<span style="background:#fff6cf;border:2px solid #f3cf4a;border-radius:12px;padding:4px 10px;font-size:13px;font-weight:800">${b.e} ${b.n}</span>`).join(''):'<span style="color:#999;font-size:13px">아직 없어요</span>'}</div>`);
     // detail pages: 2 cards per page
@@ -3050,6 +3050,9 @@ async function clipPick(inp){ const f=inp.files[0]; inp.value=''; if(!f||!W) ret
       }catch(e){ if(gone()) return; m.remove(); toast('⚠️ '+clipErr(e),5000); } };
   }catch(e){ if(gone()) return; m.remove(); toast('⚠️ '+(e.ko||'영상을 준비하지 못했어요'),5000); } }
 /* 연구원: 학생이 올린 영상 보기 */
+/* 지금 남아 있는 영상의 날짜만 (PDF용) */
+function clipDay(s,k){ return ((s.clips||{})[k]||{}).d||''; }
+function clipDays(s){ return ACTS.filter(a=>clipDay(s,'a'+a.n)).length; }
 function clipKeys(s){ return ACTS.map(a=>'a'+a.n).filter(k=>s.clips&&s.clips[k]); }
 function clipTotal(){ let n=0,b=0; Object.values(DATA.students).forEach(s=>clipKeys(s).forEach(k=>{ n++; b+=s.clips[k].size; })); return `학생 영상 ${n}개 · ${mb(b)} (무료 저장 공간은 약 1,000MB)`; }
 function clipAdmin(sid){ const m=document.createElement('div'); m.className='modal'; let cur=null;
